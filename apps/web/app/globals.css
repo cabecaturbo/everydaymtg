@@ -1,0 +1,85 @@
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/silkscreen/400.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --felt-weave: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 6px);
+}
+
+@layer base {
+  html {
+    background: #1c140f;
+  }
+  body {
+    @apply bg-walnut font-body text-parchment antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-variation-settings: "wdth" 85;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid #ffd27a;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: rgba(240, 178, 60, 0.35);
+  }
+}
+
+@layer components {
+  /* The playmat: a felt surface with a faint weave and a soft vignette. */
+  .felt {
+    background-color: #173b35;
+    background-image: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.05), transparent 65%),
+      radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.45), transparent 60%), var(--felt-weave);
+  }
+  /* The table frame around the mat. */
+  .walnut {
+    background-color: #2a1e18;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 9px);
+  }
+  .display-condensed {
+    font-variation-settings: "wdth" 75;
+  }
+  .label {
+    @apply block text-xs text-parchment-dim;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-body text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-brass {
+    @apply btn bg-brass text-walnut-deep shadow-inset hover:bg-brass-glow;
+  }
+  .btn-quiet {
+    @apply btn border border-parchment/15 bg-walnut-light/70 text-parchment hover:border-parchment/30 hover:bg-walnut-light;
+  }
+  .btn-ghost {
+    @apply btn text-parchment-dim hover:bg-parchment/5 hover:text-parchment;
+  }
+  .field {
+    @apply w-full rounded-lg border border-parchment/15 bg-walnut-deep/80 px-3 py-2 font-body text-parchment placeholder:text-parchment-faint focus:border-brass/60 focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

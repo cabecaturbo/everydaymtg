@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>gg.everydaymtg</groupId>
+  <artifactId>rules-bridge</artifactId>
+  <version>0.1.0</version>
+  <name>Everyday MTG rules bridge</name>
+  <description>Runs one XMage game per process and speaks the table server's JSON-lines protocol.</description>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!--
+      Match this to the XMage checkout you installed with `mvn install`
+      (it's the <version> in XMage's root pom.xml). See README.md.
+    -->
+    <xmage.version>1.4.58</xmage.version>
+  </properties>
+
+  <dependencies>
+    <!--
+      XMage isn't on Maven Central. Build it once from source so these land in
+      your local repository (~/.m2), then uncomment. The artifactIds below are
+      the module names in XMage's poms at the time of writing; check them
+      against your checkout (Mage/pom.xml, Mage.Sets/pom.xml, and the game
+      type modules under Mage.Server.Plugins).
+
+    <dependency>
+      <groupId>org.mage</groupId>
+      <artifactId>mage</artifactId>
+      <version>${xmage.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mage</groupId>
+      <artifactId>mage-sets</artifactId>
+      <version>${xmage.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mage</groupId>
+      <artifactId>mage-game-commanderfreeforall</artifactId>
+      <version>${xmage.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mage</groupId>
+      <artifactId>mage-game-twoplayerduel</artifactId>
+      <version>${xmage.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.mage</groupId>
+      <artifactId>mage-deck-constructed</artifactId>
+      <version>${xmage.version}</version>
+    </dependency>
+    -->
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <finalName>rules-bridge</finalName>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>gg.everydaymtg.bridge.Main</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
